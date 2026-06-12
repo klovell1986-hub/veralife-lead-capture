@@ -191,6 +191,30 @@
             <div class="error-msg" id="coverageTypeErr"></div>
           </div>
         </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label for="tobacco">Tobacco Use <span class="required">*</span></label>
+            <select id="tobacco" name="tobacco" required>
+              <option value="">— Select —</option>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+              <option value="former">Former (quit 12+ months ago)</option>
+            </select>
+            <div class="error-msg" id="tobaccoErr"></div>
+          </div>
+          <div class="field-group">
+            <label for="coverageAmount">Desired Coverage Amount <span class="required">*</span></label>
+            <select id="coverageAmount" name="coverageAmount" required>
+              <option value="">— Select —</option>
+              <option value="100000">$100,000</option>
+              <option value="250000" selected>$250,000</option>
+              <option value="500000">$500,000</option>
+              <option value="750000">$750,000</option>
+              <option value="1000000">$1,000,000+</option>
+            </select>
+            <div class="error-msg" id="coverageAmountErr"></div>
+          </div>
+        </div>
         <div class="checkbox-group">
           <input type="checkbox" id="consent" name="consent" required />
           <label for="consent">
@@ -255,7 +279,7 @@
   // Step 1 fields
   var step1Fields = ['firstName', 'lastName', 'email', 'phone', 'state'];
   // Step 2 fields
-  var step2Fields = ['age', 'coverageType', 'consent'];
+  var step2Fields = ['age', 'coverageType', 'tobacco', 'coverageAmount', 'consent'];
 
   // Field refs
   var fields = {
@@ -266,6 +290,8 @@
     state:        { el: document.getElementById('state'),           err: document.getElementById('stateErr') },
     age:          { el: document.getElementById('age'),             err: document.getElementById('ageErr') },
     coverageType: { el: document.getElementById('coverageType'),    err: document.getElementById('coverageTypeErr') },
+    tobacco:      { el: document.getElementById('tobacco'),          err: document.getElementById('tobaccoErr') },
+    coverageAmount: { el: document.getElementById('coverageAmount'), err: document.getElementById('coverageAmountErr') },
     consent:      { el: document.getElementById('consent'),         err: document.getElementById('consentErr') },
   };
 
@@ -278,6 +304,8 @@
     state:     function(v) { return !v ? 'Select your state.' : ''; },
     age:       function(v) { var n=parseInt(v,10); return !v||!v.trim() ? 'Age is required.' : isNaN(n)||n<18||n>85 ? 'Age must be 18-85.' : ''; },
     coverageType: function(v) { return !v ? 'Select coverage type.' : ''; },
+    tobacco:      function(v) { return !v ? 'Select tobacco use.' : ''; },
+    coverageAmount: function(v) { return !v || parseInt(v,10) < 10000 ? 'Select or enter coverage amount.' : ''; },
     consent:   function(v) { return !v ? 'You must agree to proceed.' : ''; },
   };
 
@@ -362,13 +390,17 @@
       firstName:    fields.firstName.el.value.trim(),
       lastName:     fields.lastName.el.value.trim(),
       email:        fields.email.el.value.trim(),
-      phone:        fields.phone.el.value.replace(/\D/g, ''),
-      state:        fields.state.el.value,
-      age:          parseInt(fields.age.el.value, 10),
-      coverageType: fields.coverageType.el.value,
-      consent:      fields.consent.el.checked,
-      source:       'quote-form',
-      capturedAt:   new Date().toISOString(),
+      phone:          fields.phone.el.value.replace(/\D/g, ''),
+      state:          fields.state.el.value,
+      age:            parseInt(fields.age.el.value, 10),
+      coverageType:   fields.coverageType.el.value,
+      tobacco:        fields.tobacco.el.value,
+      coverageAmount: parseInt(fields.coverageAmount.el.value, 10),
+      healthClass:    'preferred',
+      incomeBracket:  'middle',
+      consent:        fields.consent.el.checked,
+      source:         'quote-form',
+      capturedAt:     new Date().toISOString(),
     };
 
     submit.disabled = true;
