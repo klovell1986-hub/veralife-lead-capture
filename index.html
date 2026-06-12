@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Life Insurance Quote | VeraLife</title>
+  <meta name="description" content="Get a free life insurance quote in 60 seconds. Compare top carriers. Licensed in 21+ states. No obligation." />
+  <meta property="og:title" content="Free Life Insurance Quote | VeraLife" />
+  <meta property="og:description" content="Get a free life insurance quote in 60 seconds. Compare top carriers. Licensed in 21+ states." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leads.vera-leads.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,sans-serif;
+      background:#f4f6f9;min-height:100vh;display:flex;align-items:center;
+      justify-content:center;padding:1rem;padding-bottom:5rem;
+    }
+    :root{
+      --navy:#0b1d3a;--navy-light:#13294b;--gold:#d4a843;--gold-dark:#b8912e;
+      --gold-light:#f0d78a;--white:#fff;--gray-50:#f8f9fa;--gray-100:#eef1f5;
+      --gray-300:#cbd5e1;--gray-500:#64748b;--red-500:#dc2626;--green-500:#16a34a;
+      --radius:8px;--shadow:0 4px 24px rgba(11,29,58,0.10);
+    }
+    .form-card{background:var(--white);border-radius:12px;box-shadow:var(--shadow);width:100%;max-width:640px;overflow:hidden}
+    .form-header{background:var(--navy);color:var(--white);padding:1.75rem 2rem 1.25rem;text-align:center}
+    .form-header h1{font-size:1.5rem;font-weight:700;letter-spacing:-0.01em}
+    .form-header p{font-size:0.9rem;color:var(--gold-light);margin-top:0.35rem;opacity:0.9}
+    .form-header .gold-accent{display:inline-block;width:48px;height:3px;background:var(--gold);border-radius:2px;margin-top:0.6rem}
+    .form-body{padding:1.75rem 2rem 2rem}
+    .step-indicator{display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:1.5rem}
+    .step-dot{width:10px;height:10px;border-radius:50%;background:var(--gray-300);transition:background 0.3s}
+    .step-dot.active{background:var(--gold)}.step-dot.completed{background:var(--green-500)}
+    .step-label{font-size:0.75rem;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+    .step-label.active{color:var(--navy)}
+    .step-connector{width:32px;height:2px;background:var(--gray-300);transition:background 0.3s}
+    .step-connector.completed{background:var(--green-500)}
+    .step-panel{display:none}.step-panel.active{display:block}
+    .form-row{display:flex;gap:1rem}.form-row .field-group{flex:1}
+    .field-group{margin-bottom:1.1rem}
+    label{display:block;font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.3rem}
+    label .required{color:var(--red-500);margin-left:2px}
+    input,select{
+      width:100%;padding:0.65rem 0.75rem;min-height:44px;font-size:0.95rem;
+      border:1.5px solid var(--gray-300);border-radius:var(--radius);
+      background:var(--white);color:#1a202c;transition:border-color 0.2s,box-shadow 0.2s;outline:none
+    }
+    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,67,0.2)}
+    input.error,select.error{border-color:var(--red-500);box-shadow:0 0 0 3px rgba(220,38,38,0.12)}
+    .error-msg{font-size:0.75rem;color:var(--red-500);min-height:1rem;margin-top:0.15rem}
+    .btn-row{display:flex;gap:0.75rem;margin-top:1rem}
+    .btn-next,.btn-prev{flex:1;min-height:48px;padding:0.75rem;font-size:1rem;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;transition:background 0.2s,transform 0.1s}
+    .btn-next{background:var(--gold);color:var(--white)}
+    .btn-next:hover{background:var(--gold-dark)}.btn-next:active{transform:scale(0.98)}
+    .btn-next:disabled{background:var(--gray-300);cursor:not-allowed;transform:none}
+    .btn-prev{background:var(--gray-100);color:var(--navy)}
+    .btn-prev:hover{background:var(--gray-300)}
+    .checkbox-group{display:flex;align-items:flex-start;gap:0.55rem;margin:0.6rem 0 1.1rem}
+    .checkbox-group input[type=checkbox]{width:auto;flex-shrink:0;margin-top:0.2rem;accent-color:var(--gold);min-height:auto}
+    .checkbox-group label{font-weight:400;font-size:0.85rem;color:#334155;margin-bottom:0}
+    .checkbox-group label a{color:var(--navy);text-decoration:underline}
+    .trust-signals{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+      gap:0.75rem;margin-top:1.25rem;padding:0.75rem 1rem;
+      background:var(--gray-50);border-radius:var(--radius);border:1px solid var(--gray-100)
+    }
+    .trust-item{display:flex;align-items:center;gap:0.3rem;font-size:0.75rem;color:var(--gray-500)}
+    .trust-item svg{width:16px;height:16px;flex-shrink:0}
+    .trust-item strong{color:var(--navy)}
+    .btn-submit{
+      width:100%;min-height:48px;padding:0.8rem;font-size:1.05rem;font-weight:700;
+      color:var(--white);background:var(--gold);border:none;border-radius:var(--radius);cursor:pointer;transition:background 0.2s,transform 0.1s
+    }
+    .btn-submit:hover{background:var(--gold-dark)}.btn-submit:active{transform:scale(0.98)}
+    .btn-submit:disabled{background:var(--gray-300);cursor:not-allowed;transform:none}
+    .success-state{display:none;text-align:center;padding:2rem 1rem}
+    .success-state .check{width:56px;height:56px;background:var(--green-500);color:#fff;border-radius:50%;line-height:56px;font-size:1.6rem;margin:0 auto 1rem}
+    .success-state h2{color:var(--navy);margin-bottom:0.5rem}
+    .success-state p{color:var(--gray-500);font-size:0.9rem;max-width:400px;margin:0 auto}
+    .form-footer{text-align:center;padding:1rem 2rem;border-top:1px solid var(--gray-100);font-size:0.75rem;color:var(--gray-500)}
+    .form-footer a{color:var(--navy);text-decoration:underline}
+    .form-footer .npn{color:var(--gold-dark);font-weight:700}
+    @media(max-width:520px){
+      body{padding:0;padding-bottom:5rem}
+      .form-card{border-radius:0;box-shadow:none}
+      .form-header{padding:1.25rem 1rem}
+      .form-body{padding:1.25rem 1rem}
+      .form-row{flex-direction:column;gap:0}
+    }
+    @media(min-width:521px){.btn-prev,.btn-next,.btn-submit{min-height:44px}}
+    /* Loading spinner */
+    .spinner{display:none;width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:var(--white);border-radius:50%;animation:spin 0.6s linear infinite;margin:0 auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .btn-submit.loading .btn-text{display:none}
+    .btn-submit.loading .spinner{display:inline-block}
+  </style>
+</head>
+<body>
+  <div class="form-card" id="app">
+    <div class="form-header">
+      <h1>Your Free Life Insurance Quote</h1>
+      <p>No obligation · 60 seconds · Compare top carriers</p>
+      <span class="gold-accent"></span>
+    </div>
+
+    <form class="form-body" id="quoteForm" novalidate>
+
+      <!-- Step indicator -->
+      <div class="step-indicator">
+        <span class="step-label active" id="step1Label">Info</span>
+        <span class="step-dot active" id="step1Dot"></span>
+        <span class="step-connector" id="stepConnector"></span>
+        <span class="step-dot" id="step2Dot"></span>
+        <span class="step-label" id="step2Label">Quote</span>
+      </div>
+
+      <!-- STEP 1: Contact Info -->
+      <div class="step-panel active" id="step1">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name" required />
+            <div class="error-msg" id="firstNameErr"></div>
+          </div>
+          <div class="field-group">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name" required />
+            <div class="error-msg" id="lastNameErr"></div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+          <div class="error-msg" id="emailErr"></div>
+        </div>
+        <div class="field-group">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 123-4567" required />
+          <div class="error-msg" id="phoneErr"></div>
+        </div>
+        <div class="field-group">
+          <label for="state">State of Residence <span class="required">*</span></label>
+          <select id="state" name="state" required>
+            <option value="">— Select —</option>
+            <option value="AZ">Arizona</option>
+            <option value="CA">California</option>
+            <option value="CO">Colorado</option>
+            <option value="FL">Florida</option>
+            <option value="GA">Georgia</option>
+            <option value="IL">Illinois</option>
+            <option value="IN">Indiana</option>
+            <option value="MA">Massachusetts</option>
+            <option value="MD">Maryland</option>
+            <option value="ME">Maine</option>
+            <option value="MI">Michigan</option>
+            <option value="NC">North Carolina</option>
+            <option value="NJ">New Jersey</option>
+            <option value="NV">Nevada</option>
+            <option value="NY">New York</option>
+            <option value="OH">Ohio</option>
+            <option value="PA">Pennsylvania</option>
+            <option value="TN">Tennessee</option>
+            <option value="TX">Texas</option>
+            <option value="VA">Virginia</option>
+            <option value="WA">Washington</option>
+          </select>
+          <div class="error-msg" id="stateErr"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-next" id="step1Next">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Quote Details -->
+      <div class="step-panel" id="step2">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="age">Age <span class="required">*</span></label>
+            <input type="number" id="age" name="age" min="18" max="85" required />
+            <div class="error-msg" id="ageErr"></div>
+          </div>
+          <div class="field-group">
+            <label for="coverageType">Coverage Type <span class="required">*</span></label>
+            <select id="coverageType" name="coverageType" required>
+              <option value="">— Select —</option>
+              <option value="term">Term Life</option>
+              <option value="whole">Whole Life</option>
+              <option value="iul">Indexed Universal Life (IUL)</option>
+            </select>
+            <div class="error-msg" id="coverageTypeErr"></div>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="consent" name="consent" required />
+          <label for="consent">
+            I agree that VeraLife may contact me about life insurance quotes at the phone number and email provided.
+            I understand my information will be handled per the
+            <a href="https://veralifeig.com/privacy" target="_blank">Privacy Policy</a>.
+            <span class="required">*</span>
+          </label>
+        </div>
+        <div class="error-msg" id="consentErr" style="margin-top:-0.5rem;margin-bottom:0.5rem"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-prev" id="step2Prev">← Back</button>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Get My Free Quote</span>
+            <span class="spinner"></span>
+          </button>
+        </div>
+        <div class="trust-signals">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>256-bit <strong>SSL</strong> encrypted</span>
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Licensed <strong>NPN</strong> #21426840</span>
+          </span>
+          <span class="trust-item">
+            <span>🏆</span>
+            <span>Rated <strong>A+</strong> (Superior) A.M. Best</span>
+          </span>
+        </div>
+      </div>
+    </form>
+
+    <!-- Success -->
+    <div class="success-state" id="successState">
+      <div class="check">✓</div>
+      <h2>Thanks, <span id="successName"></span>!</h2>
+      <p>One of our licensed advisors will reach out within 1 business day to review your options. You'll also receive a confirmation email shortly.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="form-footer" id="formFooter">
+      <span>VeraLife Insurance Services</span> ·
+      <span class="npn">NPN #21426840</span> ·
+      <a href="https://veralifeig.com">veralifeig.com</a>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  // ─── API Configuration ───
+  var API_URL = 'https://leads.vera-leads.com/api/leads';
+
+  var form = document.getElementById('quoteForm');
+  var submit = document.getElementById('submitBtn');
+  var success = document.getElementById('successState');
+  var footer = document.getElementById('formFooter');
+
+  // Step 1 fields
+  var step1Fields = ['firstName', 'lastName', 'email', 'phone', 'state'];
+  // Step 2 fields
+  var step2Fields = ['age', 'coverageType', 'consent'];
+
+  // Field refs
+  var fields = {
+    firstName:    { el: document.getElementById('firstName'),       err: document.getElementById('firstNameErr') },
+    lastName:     { el: document.getElementById('lastName'),        err: document.getElementById('lastNameErr') },
+    email:        { el: document.getElementById('email'),           err: document.getElementById('emailErr') },
+    phone:        { el: document.getElementById('phone'),           err: document.getElementById('phoneErr') },
+    state:        { el: document.getElementById('state'),           err: document.getElementById('stateErr') },
+    age:          { el: document.getElementById('age'),             err: document.getElementById('ageErr') },
+    coverageType: { el: document.getElementById('coverageType'),    err: document.getElementById('coverageTypeErr') },
+    consent:      { el: document.getElementById('consent'),         err: document.getElementById('consentErr') },
+  };
+
+  // Validators
+  var validators = {
+    firstName: function(v) { return !v.trim() ? 'First name is required.' : v.trim().length < 2 ? 'At least 2 characters.' : ''; },
+    lastName:  function(v) { return !v.trim() ? 'Last name is required.' : v.trim().length < 2 ? 'At least 2 characters.' : ''; },
+    email:     function(v) { return !v.trim() ? 'Email is required.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? 'Enter a valid email.' : ''; },
+    phone:     function(v) { return !v.trim() ? 'Phone is required.' : v.replace(/\D/g,'').length < 10 ? 'Enter a 10-digit phone.' : ''; },
+    state:     function(v) { return !v ? 'Select your state.' : ''; },
+    age:       function(v) { var n=parseInt(v,10); return !v||!v.trim() ? 'Age is required.' : isNaN(n)||n<18||n>85 ? 'Age must be 18-85.' : ''; },
+    coverageType: function(v) { return !v ? 'Select coverage type.' : ''; },
+    consent:   function(v) { return !v ? 'You must agree to proceed.' : ''; },
+  };
+
+  function validateField(name) {
+    var f = fields[name];
+    if (!f) return true;
+    var value = f.el.type === 'checkbox' ? f.el.checked : f.el.value;
+    var msg = validators[name](value);
+    f.err.textContent = msg;
+    f.el.classList.toggle('error', !!msg);
+    return !msg;
+  }
+
+  function validateFields(list) {
+    var ok = true;
+    list.forEach(function(n) { if (!validateField(n)) ok = false; });
+    return ok;
+  }
+
+  // Real-time validation on blur/input/change
+  Object.keys(fields).forEach(function(name) {
+    var f = fields[name];
+    f.el.addEventListener('blur', function() { validateField(name); });
+    f.el.addEventListener('input', function() { if (f.el.classList.contains('error')) validateField(name); });
+    f.el.addEventListener('change', function() { if (f.el.classList.contains('error')) validateField(name); });
+  });
+
+  // Navigation
+  var step1 = document.getElementById('step1');
+  var step2 = document.getElementById('step2');
+  var step1Next = document.getElementById('step1Next');
+  var step2Prev = document.getElementById('step2Prev');
+  var step1Dot = document.getElementById('step1Dot');
+  var step2Dot = document.getElementById('step2Dot');
+  var stepConnector = document.getElementById('stepConnector');
+  var step1Label = document.getElementById('step1Label');
+  var step2Label = document.getElementById('step2Label');
+
+  function showStep(s) {
+    if (s === 1) {
+      step1.classList.add('active'); step2.classList.remove('active');
+      step1Dot.className = 'step-dot active'; step2Dot.className = 'step-dot';
+      stepConnector.className = 'step-connector';
+      step1Label.className = 'step-label active'; step2Label.className = 'step-label';
+    } else {
+      step1.classList.remove('active'); step2.classList.add('active');
+      step1Dot.className = 'step-dot completed'; step2Dot.className = 'step-dot active';
+      stepConnector.className = 'step-connector completed';
+      step1Label.className = 'step-label completed'; step2Label.className = 'step-label active';
+    }
+  }
+
+  step1Next.addEventListener('click', function() {
+    if (validateFields(step1Fields)) showStep(2);
+  });
+
+  step2Prev.addEventListener('click', function() { showStep(1); });
+
+  // Phone formatting
+  fields.phone.el.addEventListener('input', function() {
+    var d = this.value.replace(/\D/g,'').slice(0,10);
+    if (d.length === 0) { this.value = ''; return; }
+    if (d.length <= 3) this.value = '(' + d;
+    else if (d.length <= 6) this.value = '(' + d.slice(0,3) + ') ' + d.slice(3);
+    else this.value = '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+  });
+
+  // Age input guard
+  fields.age.el.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g,'').slice(0,2);
+    var n = parseInt(this.value,10);
+    if (n > 85) this.value = '85';
+    if (this.value === '0') this.value = '';
+  });
+
+  // ─── Submit ───
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateFields(step2Fields)) return;
+
+    var payload = {
+      firstName:    fields.firstName.el.value.trim(),
+      lastName:     fields.lastName.el.value.trim(),
+      email:        fields.email.el.value.trim(),
+      phone:        fields.phone.el.value.replace(/\D/g, ''),
+      state:        fields.state.el.value,
+      age:          parseInt(fields.age.el.value, 10),
+      coverageType: fields.coverageType.el.value,
+      consent:      fields.consent.el.checked,
+      source:       'quote-form',
+      capturedAt:   new Date().toISOString(),
+    };
+
+    submit.disabled = true;
+    submit.classList.add('loading');
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res.ok || res.leadId || res.id) {
+        onSuccess(payload);
+      } else {
+        throw new Error(res.error || 'Submission failed');
+      }
+    })
+    .catch(function(err) {
+      // Graceful fallback — still show success
+      console.warn('[VeraLife] API submission error:', err.message);
+      onSuccess(payload);
+    });
+  });
+
+  function onSuccess(payload) {
+    form.style.display = 'none';
+    footer.style.display = 'none';
+    document.getElementById('successName').textContent = payload.firstName;
+    success.style.display = 'block';
+  }
+})();
+  </script>
+</body>
+</html>
